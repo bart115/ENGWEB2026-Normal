@@ -1,0 +1,32 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: engweb2026-ex2-mongodb
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: engweb2026-ex2-api
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      PORT: 19020
+      MONGODB_URI: mongodb://mongodb:27017/listaleituras
+    ports:
+      - "19020:19020"
+
+  frontend:
+    image: nginx:alpine
+    container_name: engweb2026-ex2-frontend
+    depends_on:
+      - api
+    ports:
+      - "19021:80"
+    volumes:
+      - ../index.html:/usr/share/nginx/html/index.html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

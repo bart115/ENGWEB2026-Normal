@@ -1,0 +1,229 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "ENGWEB2026 Jogos de Tabuleiro API",
+    "version": "1.0.0",
+    "description": "API de dados para o exercicio 1 do teste ENGWEB2026."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:17000"
+    }
+  ],
+  "paths": {
+    "/jogos": {
+      "get": {
+        "summary": "Lista todos os jogos ou filtra por editora",
+        "parameters": [
+          {
+            "name": "editora",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Nome ou id da editora"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de jogos"
+          }
+        }
+      },
+      "post": {
+        "summary": "Acrescenta um novo jogo",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Jogo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Jogo criado"
+          }
+        }
+      }
+    },
+    "/jogos/{id}": {
+      "get": {
+        "summary": "Consulta um jogo pelo identificador",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/JogoId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Jogo encontrado"
+          },
+          "404": {
+            "description": "Jogo nao encontrado"
+          }
+        }
+      },
+      "put": {
+        "summary": "Altera um jogo pelo identificador",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/JogoId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Jogo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Jogo alterado"
+          },
+          "404": {
+            "description": "Jogo nao encontrado"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Elimina um jogo pelo identificador",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/JogoId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Jogo eliminado"
+          },
+          "404": {
+            "description": "Jogo nao encontrado"
+          }
+        }
+      }
+    },
+    "/autores": {
+      "get": {
+        "summary": "Lista autores e os respetivos jogos",
+        "responses": {
+          "200": {
+            "description": "Lista de autores"
+          }
+        }
+      }
+    },
+    "/categorias": {
+      "get": {
+        "summary": "Lista categorias e os respetivos jogos",
+        "responses": {
+          "200": {
+            "description": "Lista de categorias"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "JogoId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "schemas": {
+      "Pessoa": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Editora": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        }
+      },
+      "Jogo": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "category": {
+            "type": "string"
+          },
+          "minPlayers": {
+            "type": "integer"
+          },
+          "maxPlayers": {
+            "type": "integer"
+          },
+          "playingTimeMinutes": {
+            "type": "integer"
+          },
+          "descriptionEN": {
+            "type": "string"
+          },
+          "autores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Pessoa"
+            }
+          },
+          "editoras": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Editora"
+            }
+          },
+          "mecanicas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Pessoa"
+            }
+          },
+          "premios": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "engweb2026-ex2",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mongoose": "^8.15.1",
+    "morgan": "^1.10.0"
+  }
+}
